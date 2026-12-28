@@ -30,9 +30,15 @@
     </form>
 </div>
 
-<?php if ($paginator->isEmpty()): ?>
+<?php if ($paginator->isEmpty() && ! empty($values['search'])): ?>
+    <p class="alert" id="project-search-empty">
+        <?= t('No project matches "%s".', $values['search']) ?>
+        <?= $this->url->link(t('Clear search'), 'ProjectListController', 'show', array('search' => $values['search'])) ?>
+    </p>
+<?php elseif ($paginator->isEmpty()): ?>
     <p class="alert"><?= t('There is no project.') ?></p>
 <?php else: ?>
+    <p id="project-count"><?= t('Projects found: %d', $paginator->getTotal()) ?></p>
     <div class="table-list">
         <?= $this->render('project_list/header', array('paginator' => $paginator)) ?>
         <?php foreach ($paginator->getCollection() as $project): ?>
