@@ -30,7 +30,7 @@
     </form>
 </div>
 
-<?php if ($paginator->isEmpty() && ! empty($values['search'])): ?>
+<?php if ($paginator->isEmpty() && $values['search'] !== ''): ?>
     <p class="alert" id="project-search-empty">
         <?= t('No project matches "%s".', $values['search']) ?>
         <?= $this->url->link(t('Clear search'), 'ProjectListController', 'show') ?>
